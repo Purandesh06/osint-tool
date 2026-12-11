@@ -13,7 +13,6 @@ queries public sources in parallel and produces JSON and HTML reports.
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env            # optional: add API keys
 ```
 
 ## Usage
@@ -45,27 +44,4 @@ Reports are written to `reports/<target>_<timestamp>.{json,html}`.
 2. Register it in `modules/__init__.py` (`MODULES` and `TARGET_MODULES`).
 3. It will run in parallel automatically and show up in the report.
 
-## Project layout
-
 ```
-osint-tool/
-├── main.py            CLI, parallel execution, console summary
-├── config.py          settings and API keys (.env)
-├── utils.py           HTTP session, target detection, safe_run
-├── reporter.py        JSON + HTML report generation
-├── modules/
-│   ├── domain.py
-│   ├── ip.py
-│   ├── email_osint.py
-│   ├── username.py
-│   └── web.py
-├── requirements.txt
-└── .env.example
-```
-
-## Known limitations
-
-- Username checks can give false positives/negatives; sites change their behaviour
-  and some block bots (reported as "unknown").
-- crt.sh is occasionally slow or unavailable; the tool reports the error and continues.
-- HIBP requires a paid API key.
