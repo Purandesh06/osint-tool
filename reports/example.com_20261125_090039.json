@@ -1,0 +1,40 @@
+{
+  "target": "example.com",
+  "type": "domain",
+  "generated_at": "2026-11-25 09:00:39 UTC",
+  "timestamp": "20261125_090039",
+  "results": {
+    "domain": {
+      "whois": {
+        "error": "gaierror: [Errno -3] Temporary failure in name resolution"
+      },
+      "dns": {
+        "A": [],
+        "AAAA": [],
+        "MX": [],
+        "NS": [],
+        "TXT": [],
+        "SOA": [],
+        "CNAME": []
+      },
+      "email_security": {
+        "spf": [],
+        "dmarc": [],
+        "has_spf": false,
+        "has_dmarc": false
+      },
+      "subdomains": {
+        "error": "ConnectionError: HTTPSConnectionPool(host='crt.sh', port=443): Max retries exceeded with url: /?q=%25.example.com&output=json (Caused by NameResolutionError(\"HTTPSConnection(host='crt.sh', port=443): Failed to resolve 'crt.sh' ([Errno -3] Temporary failure in name resolution)\"))"
+      }
+    },
+    "web": {
+      "error": "ConnectionError: HTTPSConnectionPool(host='example.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='example.com', port=443): Failed to resolve 'example.com' ([Errno -3] Temporary failure in name resolution)\"))",
+      "wayback": {
+        "error": "ConnectionError: HTTPSConnectionPool(host='archive.org', port=443): Max retries exceeded with url: /wayback/available?url=example.com (Caused by NameResolutionError(\"HTTPSConnection(host='archive.org', port=443): Failed to resolve 'archive.org' ([Errno -3] Temporary failure in name resolution)\"))"
+      }
+    },
+    "ip": {
+      "error": "Could not resolve example.com: [Errno -3] Temporary failure in name resolution"
+    }
+  }
+}

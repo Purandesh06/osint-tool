@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT Report: example.com</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#6b7280; --card:#f6f7f9; --line:#dcdfe4;
+          --accent:#2457c5; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --fg:#e8e8e8; --muted:#9aa0a6; --card:#1d2026; --line:#2e333b;
+            --accent:#7aa2ff; --bad:#ff8a80; }
+  }
+  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg);
+         color:var(--fg); margin:0; padding:2rem 1rem; line-height:1.5; }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { margin:0 0 .25rem; font-size:1.6rem; }
+  .meta { color:var(--muted); font-size:.9rem; margin-bottom:1.5rem; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px;
+            padding:1rem 1.25rem; margin-bottom:1.25rem; overflow-x:auto; }
+  h2 { margin:0 0 .75rem; font-size:1.15rem; color:var(--accent); text-transform:capitalize; }
+  dl { margin:0; display:grid; grid-template-columns: minmax(140px, 220px) 1fr; gap:.4rem 1rem; }
+  dt { font-weight:600; word-break:break-word; }
+  dt.err, dd.err { color:var(--bad); }
+  dd { margin:0; word-break:break-word; }
+  ul { margin:0; padding-left:1.1rem; }
+  .muted { color:var(--muted); }
+  details summary { cursor:pointer; color:var(--accent); }
+  footer { color:var(--muted); font-size:.8rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OSINT Report: example.com</h1>
+  <div class="meta">Type: domain &middot; Generated: 2026-11-25 09:00:39 UTC
+    &middot; Modules: domain, web, ip</div>
+
+  
+
+  
+  <section>
+    <h2>domain</h2>
+    <dl>
+        <dt class="">whois</dt>
+        <dd class=""><dl>
+        <dt class="err">error</dt>
+        <dd class="err">gaierror: [Errno -3] Temporary failure in name resolution</dd>
+      </dl></dd>
+      
+        <dt class="">dns</dt>
+        <dd class=""><dl>
+        <dt class="">A</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">AAAA</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">MX</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">NS</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">TXT</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">SOA</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">CNAME</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      </dl></dd>
+      
+        <dt class="">email_security</dt>
+        <dd class=""><dl>
+        <dt class="">spf</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">dmarc</dt>
+        <dd class=""><span class="muted">none</span></dd>
+      
+        <dt class="">has_spf</dt>
+        <dd class="">False</dd>
+      
+        <dt class="">has_dmarc</dt>
+        <dd class="">False</dd>
+      </dl></dd>
+      
+        <dt class="">subdomains</dt>
+        <dd class=""><dl>
+        <dt class="err">error</dt>
+        <dd class="err">ConnectionError: HTTPSConnectionPool(host=&#39;crt.sh&#39;, port=443): Max retries exceeded with url: /?q=%25.example.com&amp;output=json (Caused by NameResolutionError(&#34;HTTPSConnection(host=&#39;crt.sh&#39;, port=443): Failed to resolve &#39;crt.sh&#39; ([Errno -3] Temporary failure in name resolution)&#34;))</dd>
+      </dl></dd>
+      </dl>
+  </section>
+  
+  <section>
+    <h2>web</h2>
+    <dl>
+        <dt class="err">error</dt>
+        <dd class="err">ConnectionError: HTTPSConnectionPool(host=&#39;example.com&#39;, port=443): Max retries exceeded with url: / (Caused by NameResolutionError(&#34;HTTPSConnection(host=&#39;example.com&#39;, port=443): Failed to resolve &#39;example.com&#39; ([Errno -3] Temporary failure in name resolution)&#34;))</dd>
+      
+        <dt class="">wayback</dt>
+        <dd class=""><dl>
+        <dt class="err">error</dt>
+        <dd class="err">ConnectionError: HTTPSConnectionPool(host=&#39;archive.org&#39;, port=443): Max retries exceeded with url: /wayback/available?url=example.com (Caused by NameResolutionError(&#34;HTTPSConnection(host=&#39;archive.org&#39;, port=443): Failed to resolve &#39;archive.org&#39; ([Errno -3] Temporary failure in name resolution)&#34;))</dd>
+      </dl></dd>
+      </dl>
+  </section>
+  
+  <section>
+    <h2>ip</h2>
+    <dl>
+        <dt class="err">error</dt>
+        <dd class="err">Could not resolve example.com: [Errno -3] Temporary failure in name resolution</dd>
+      </dl>
+  </section>
+  
+
+  <footer>Generated from publicly available data. Verify findings manually before relying on them.</footer>
+</main>
+</body>
+</html>
